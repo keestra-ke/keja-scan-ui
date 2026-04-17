@@ -61,7 +61,9 @@ export interface BookingInterest {
 interface AppContextType {
   user: User | null;
   listings: Listing[];
+  selectedListing: Listing | null;
   setUser: (user: User | null) => void;
+  setSelectedListing: (listing: Listing | null) => void;
   login: (phone: string, role: UserRole) => void;
   logout: () => void;
   addListing: (listing: Listing) => void;
@@ -73,6 +75,7 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [listings, setListings] = useState<Listing[]>(initialListings);
+  const [selectedListing, setSelectedListing] = useState<Listing | null>(null);
 
   const login = (phone: string, role: UserRole) => {};
   const logout = () => setUser(null);
@@ -80,7 +83,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const expressInterest = (listingId: string) => {};
 
   return (
-    <AppContext.Provider value={{ user, listings, setUser, login, logout, addListing, expressInterest }}>
+    <AppContext.Provider 
+      value={{ 
+        user, 
+        listings, 
+        selectedListing,
+        setUser, 
+        setSelectedListing,
+        login, 
+        logout, 
+        addListing, 
+        expressInterest 
+      }}
+    >
       {children}
     </AppContext.Provider>
   );
